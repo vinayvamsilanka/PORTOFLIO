@@ -199,7 +199,8 @@ const Hero = () => {
             {/* Main heading with letter animation */}
             <motion.div variants={itemVariants} className="text-center mb-8">
               <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.9]">
-                <span className="block text-foreground overflow-hidden">
+                <span className="sr-only">Vinay Vamsi Lanka</span>
+                <span aria-hidden="true" className="block text-foreground overflow-hidden">
                   {name.split("").map((letter, i) => (
                     <motion.span
                       key={i}
@@ -219,6 +220,7 @@ const Hero = () => {
                   ))}
                 </span>
                 <motion.span 
+                  aria-hidden="true"
                   className="block gradient-text mt-2"
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
