@@ -12,3 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://vamsi-codez.vercel.app/sitemap.xml
+

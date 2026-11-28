@@ -162,8 +162,8 @@ const About = () => {
                   className="glass-card p-5 hover-glow group"
                 >
                   <div className={`w-12 h-12 rounded-xl mb-4 flex items-center justify-center transition-all duration-300 ${item.color === "primary"
-                    ? "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
-                    : "bg-accent/10 text-accent group-hover:bg-accent group-hover:text-accent-foreground"
+                      ? "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                      : "bg-accent/10 text-accent group-hover:bg-accent group-hover:text-accent-foreground"
                     }`}>
                     <item.icon className="w-6 h-6" />
                   </div>
