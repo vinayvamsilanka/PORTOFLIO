@@ -11,6 +11,7 @@ interface Project {
   outcomes: string[];
   githubUrl?: string;
   liveUrl?: string;
+  imageUrl?: string;
   featured: boolean;
 }
 
@@ -36,6 +37,7 @@ const Projects = () => {
       ],
       githubUrl: "https://github.com/vinayvamsilanka/smartBus",
       liveUrl: "https://smartbus-ai-r4ay.onrender.com/",
+      imageUrl: "/images/smartbus-ai.jpg",
       featured: true,
     },
     {
@@ -83,7 +85,7 @@ const Projects = () => {
       </div>
 
       <div className="container px-6 relative z-10">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-[920px] mx-auto">
           {/* Section Header */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -120,33 +122,46 @@ const Projects = () => {
               >
                 <div className="glass-card overflow-hidden hover-glow cursor-pointer">
                   {/* Project Header Image/Gradient */}
-                  <div className="h-64 md:h-80 relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-accent/20 to-muted">
-                      <div className="absolute inset-0 grid-bg opacity-20" />
-                    </div>
-                    
-                    {/* Floating elements */}
-                    <motion.div 
-                      className="absolute top-8 left-8 w-20 h-20 border border-primary/30 rounded-xl"
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-                    />
-                    <motion.div 
-                      className="absolute bottom-12 right-12 w-16 h-16 bg-accent/20 rounded-lg"
-                      animate={{ y: [0, -10, 0] }}
-                      transition={{ duration: 4, repeat: Infinity }}
-                    />
-                    
-                    {/* Center content */}
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="text-center">
-                        <Folder className="w-20 h-20 text-primary/50 mx-auto mb-4" />
-                        <span className="text-2xl font-bold text-primary/70">{project.title.charAt(0)}</span>
-                      </div>
-                    </div>
+                  <div className={`${project.imageUrl ? "aspect-video sm:aspect-auto sm:h-60 md:h-[315px] bg-[#0a101c]" : "h-48 sm:h-56 md:h-64"} relative overflow-hidden`}>
+                    {project.imageUrl ? (
+                      <>
+                        <img
+                          src={project.imageUrl}
+                          alt={project.title}
+                          className="w-full h-full object-cover object-[50%_45%] group-hover:scale-105 transition-transform duration-700"
+                        />
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-card/90 via-card/30 to-transparent" />
+                      </>
+                    ) : (
+                      <>
+                        <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-accent/20 to-muted">
+                          <div className="absolute inset-0 grid-bg opacity-20" />
+                        </div>
+                        
+                        {/* Floating elements */}
+                        <motion.div 
+                          className="absolute top-8 left-8 w-20 h-20 border border-primary/30 rounded-xl"
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+                        />
+                        <motion.div 
+                          className="absolute bottom-12 right-12 w-16 h-16 bg-accent/20 rounded-lg"
+                          animate={{ y: [0, -10, 0] }}
+                          transition={{ duration: 4, repeat: Infinity }}
+                        />
+                        
+                        {/* Center content */}
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="text-center">
+                            <Folder className="w-20 h-20 text-primary/50 mx-auto mb-4" />
+                            <span className="text-2xl font-bold text-primary/70">{project.title.charAt(0)}</span>
+                          </div>
+                        </div>
+                      </>
+                    )}
                     
                     {/* Hover overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                    <div className="absolute inset-0 z-20 bg-gradient-to-t from-card via-card/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8 pointer-events-none">
                       <div className="flex items-center gap-2 text-primary font-medium">
                         <span>View Details</span>
                         <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -155,11 +170,11 @@ const Projects = () => {
                   </div>
 
                   {/* Project Info */}
-                  <div className="p-8">
-                    <div className="flex items-start justify-between gap-4 mb-4">
+                  <div className="p-6 md:p-7">
+                    <div className="flex items-start justify-between gap-4 mb-3">
                       <div>
-                        <span className="text-primary text-sm font-medium uppercase tracking-wider">Featured Project</span>
-                        <h3 className="text-2xl md:text-3xl font-bold text-foreground mt-2 group-hover:text-primary transition-colors">
+                        <span className="text-primary text-xs md:text-sm font-medium uppercase tracking-wider">Featured Project</span>
+                        <h3 className="text-xl md:text-2xl font-bold text-foreground mt-1.5 group-hover:text-primary transition-colors">
                           {project.title}
                         </h3>
                       </div>
@@ -191,7 +206,7 @@ const Projects = () => {
                       </div>
                     </div>
                     
-                    <p className="text-muted-foreground mb-6 text-lg leading-relaxed">
+                    <p className="text-muted-foreground mb-5 text-base leading-relaxed">
                       {project.description}
                     </p>
 
@@ -200,7 +215,7 @@ const Projects = () => {
                       {project.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium"
+                          className="px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs md:text-sm font-medium"
                         >
                           {tech}
                         </span>
@@ -282,10 +297,21 @@ const Projects = () => {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal header */}
-            <div className="h-40 bg-gradient-to-br from-primary/30 via-accent/20 to-muted relative">
+            <div className={`${selectedProject.imageUrl ? "aspect-video sm:aspect-auto sm:h-60 md:h-72 bg-[#0a101c]" : "h-40 bg-gradient-to-br from-primary/30 via-accent/20 to-muted"} relative overflow-hidden`}>
+              {selectedProject.imageUrl && (
+                <>
+                  <img
+                    src={selectedProject.imageUrl}
+                    alt={selectedProject.title}
+                    className="w-full h-full object-cover object-[50%_45%]"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-card/90 via-card/30 to-transparent" />
+                </>
+              )}
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 p-3 rounded-xl bg-background/80 hover:bg-background transition-colors"
+                aria-label="Close modal"
+                className="absolute top-4 right-4 z-20 p-3 rounded-xl bg-background/80 hover:bg-background transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
