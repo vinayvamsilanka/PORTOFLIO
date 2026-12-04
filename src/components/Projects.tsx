@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { ExternalLink, Github, X, ArrowUpRight, Folder, Code2 } from "lucide-react";
+import SkillBridgePreview from "@/components/SkillBridgePreview";
 
 interface Project {
   id: number;
@@ -122,7 +123,7 @@ const Projects = () => {
               >
                 <div className="glass-card overflow-hidden hover-glow cursor-pointer">
                   {/* Project Header Image/Gradient */}
-                  <div className={`${project.imageUrl ? "aspect-video sm:aspect-auto sm:h-60 md:h-[315px] bg-[#0a101c]" : "h-48 sm:h-56 md:h-64"} relative overflow-hidden`}>
+                  <div className={`${project.imageUrl ? "aspect-video sm:aspect-auto sm:h-60 md:h-[315px] bg-[#0a101c]" : project.id === 2 ? "h-64 sm:h-72 md:h-[315px] bg-[#0a101c]" : "h-48 sm:h-56 md:h-64"} relative overflow-hidden`}>
                     {project.imageUrl ? (
                       <>
                         <img
@@ -131,6 +132,11 @@ const Projects = () => {
                           className="w-full h-full object-cover object-[50%_45%] group-hover:scale-105 transition-transform duration-700"
                         />
                         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-card/90 via-card/30 to-transparent" />
+                      </>
+                    ) : project.id === 2 ? (
+                      <>
+                        <SkillBridgePreview />
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-t from-card/85 to-transparent" />
                       </>
                     ) : (
                       <>
@@ -297,8 +303,8 @@ const Projects = () => {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal header */}
-            <div className={`${selectedProject.imageUrl ? "aspect-video sm:aspect-auto sm:h-60 md:h-72 bg-[#0a101c]" : "h-40 bg-gradient-to-br from-primary/30 via-accent/20 to-muted"} relative overflow-hidden`}>
-              {selectedProject.imageUrl && (
+            <div className={`${selectedProject.imageUrl ? "aspect-video sm:aspect-auto sm:h-60 md:h-72 bg-[#0a101c]" : selectedProject.id === 2 ? "h-56 sm:h-64 md:h-72 bg-[#0a101c]" : "h-40 bg-gradient-to-br from-primary/30 via-accent/20 to-muted"} relative overflow-hidden`}>
+              {selectedProject.imageUrl ? (
                 <>
                   <img
                     src={selectedProject.imageUrl}
@@ -307,7 +313,12 @@ const Projects = () => {
                   />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-card/90 via-card/30 to-transparent" />
                 </>
-              )}
+              ) : selectedProject.id === 2 ? (
+                <>
+                  <SkillBridgePreview compact />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-t from-card/85 to-transparent" />
+                </>
+              ) : null}
               <button
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close modal"
