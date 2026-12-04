@@ -38,6 +38,23 @@ const Projects = () => {
       liveUrl: "https://smartbus-ai-r4ay.onrender.com/",
       featured: true,
     },
+    {
+      id: 2,
+      title: "SkillBridge AI — Career & Opportunity Matching Platform",
+      description: "An AI-powered career intelligence platform that matches students with opportunities and mentors using verified skills, explainable TF-IDF similarity, and personalized learning paths.",
+      longDescription: "Built SkillBridge AI, a production-quality full-stack web application that matches students with suitable opportunities and mentors using verified skills, resume evidence, and target role requirements. Powered by an Angular 18 TypeScript frontend, Python FastAPI backend with JWT authentication, and PostgreSQL (SQLAlchemy & Alembic) orchestrated via Docker Compose, it uses scikit-learn, spaCy, and sentence-transformers to extract skills, generate explainable match rankings, pair compatible mentors, and dynamically update career readiness scores.",
+      techStack: ["Python", "FastAPI", "Angular 18", "TypeScript", "PostgreSQL", "SQLAlchemy", "scikit-learn", "spaCy", "sentence-transformers", "JWT Auth", "Docker"],
+      outcomes: [
+        "Evidence-based SkillExtractionService parsing resumes and mapping canonical skills with AI confidence scores",
+        "Explainable job matching using scikit-learn TF-IDF and semantic cosine similarity with plain-English explanations",
+        "AI mentor compatibility engine pairing students with mentors to close specific skill gaps",
+        "Continuous learning loop dynamically updating career readiness scores as modules are completed",
+        "Role-based Student, Mentor, and Admin dashboards secured with JWT authentication and Alembic migrations",
+        "Containerized PostgreSQL 15 environment with Docker Compose and automated schema/seed initialization",
+      ],
+      githubUrl: "https://github.com/vinayvamsilanka/Skill-Bridge-AI",
+      featured: true,
+    },
   ];
 
   const containerVariants = {

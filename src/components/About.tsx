@@ -8,7 +8,7 @@ const About = () => {
 
   const stats = [
     { number: "7.3", label: "CGPA", suffix: "" },
-    { number: "1", label: "Project", suffix: "" },
+    { number: "2", label: "Projects", suffix: "" },
     { number: "3+", label: "Certifications", suffix: "" },
     { number: "2", label: "Languages", suffix: "" },
   ];
